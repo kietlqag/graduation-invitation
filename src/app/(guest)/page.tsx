@@ -17,6 +17,7 @@ export default function WelcomePage() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [openingEnvelope, setOpeningEnvelope] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -60,7 +61,10 @@ export default function WelcomePage() {
         result.accessToken
       );
 
-      window.location.href = "/invitation";
+      setOpeningEnvelope(true);
+      window.setTimeout(() => {
+        window.location.href = "/invitation";
+      }, 2800);
 
     } catch {
       setError("Không thể kết nối máy chủ. Vui lòng thử lại.");
@@ -71,6 +75,63 @@ export default function WelcomePage() {
 
   return (
     <main className="graduation-bg relative min-h-screen overflow-hidden flex items-center justify-center px-5 py-12">
+
+      {openingEnvelope && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#eef7ff]/95 px-6 backdrop-blur-md"
+          role="status"
+          aria-live="polite"
+        >
+          <div className="text-center">
+            <motion.div
+              initial={{ y: 30, scale: 0.88 }}
+              animate={{ y: 0, scale: 1 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="relative mx-auto mb-8 h-40 w-56"
+              style={{ perspective: 900 }}
+            >
+              <motion.div
+                initial={{ y: 22, opacity: 0.6 }}
+                animate={{ y: -48, opacity: 1 }}
+                transition={{ delay: 1.05, duration: 0.8, ease: "easeOut" }}
+                className="absolute left-7 right-7 top-4 z-10 flex h-28 items-center justify-center rounded-t-xl border border-sky-200 bg-white shadow-lg"
+              >
+                <div className="text-center">
+                  <GraduationCap className="mx-auto mb-2 text-sky-500" size={30} />
+                  <span className="font-serif text-sm text-slate-700">Thư mời tốt nghiệp</span>
+                </div>
+              </motion.div>
+              <div className="absolute inset-x-0 bottom-0 h-28 rounded-b-2xl border border-sky-200 bg-gradient-to-br from-sky-100 to-blue-200 shadow-xl" />
+              <motion.div
+                initial={{ rotateX: 0 }}
+                animate={{ rotateX: 180 }}
+                transition={{ delay: 0.65, duration: 0.9, ease: "easeInOut" }}
+                className="absolute inset-x-0 top-12 z-20 h-28 origin-top rounded-b-2xl bg-gradient-to-b from-sky-300 to-sky-100"
+                style={{ clipPath: "polygon(0 0, 100% 0, 50% 72%)", backfaceVisibility: "hidden" }}
+              />
+              <motion.div
+                initial={{ scale: 0.7, opacity: 0 }}
+                animate={{ scale: [0.7, 1.15, 1], opacity: [0, 1, 0] }}
+                transition={{ delay: 1.75, duration: 0.75 }}
+                className="absolute -right-3 -top-2 text-sky-500"
+              >
+                <Sparkles size={28} />
+              </motion.div>
+            </motion.div>
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.85, duration: 0.7 }}
+              className="font-serif text-2xl text-slate-800"
+            >
+              Một lời mời dành riêng cho bạn
+            </motion.p>
+            <p className="mt-2 text-sm text-slate-500">Đang mở thư...</p>
+          </div>
+        </motion.div>
+      )}
 
       {/* Decorative background */}
       <div className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 rounded-full bg-sky-200/40 blur-3xl" />
@@ -149,7 +210,11 @@ export default function WelcomePage() {
             <button
               type="submit"
               disabled={loading}
-              className="blue-gradient mt-5 flex w-full items-center justify-center gap-3 rounded-2xl py-4 font-semibold text-white shadow-lg shadow-sky-200/60 transition hover:-translate-y-1 hover:shadow-xl disabled:translate-y-0"
+              className={`mt-5 flex w-full items-center justify-center gap-3 rounded-2xl py-4 font-semibold text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl disabled:translate-y-0 ${
+                email.trim()
+                  ? "bg-gradient-to-r from-sky-600 to-blue-600 shadow-sky-300/70"
+                  : "blue-gradient shadow-sky-200/60"
+              }`}
             >
               {loading ? (
                 <>
@@ -164,16 +229,12 @@ export default function WelcomePage() {
               )}
             </button>
           </form>
-
-          <p className="mt-8 text-xs text-slate-400">
-            Sự hiện diện của bạn là niềm vui và vinh dự của mình.
-          </p>
         </div>
 
         <p className="mt-7 text-center text-xs tracking-wide text-slate-400">
           © {new Date(`${siteConfig.graduation.date}T00:00:00`).getFullYear()} {siteConfig.graduateName}
           {" · "}
-          Thân mến gửi đến bạn.
+          Made with my love.
         </p>
       </motion.div>
     </main>

@@ -9,7 +9,7 @@ export const siteConfig = {
   graduation: {
     date: "2027-01-08",
     time: "10:00 - 12:00",
-    location: "Trường ĐH Công nghệ Kỹ thuật TP. Hồ Chí Minh - 01 Võ Văn Ngân, Phường Thủ Đức, TP. HCM",
+    location: "Trường ĐH Công nghệ Kỹ thuật TP.HCM",
     address: "01 Võ Văn Ngân, Phường Thủ Đức, TP. HCM",
   },
 

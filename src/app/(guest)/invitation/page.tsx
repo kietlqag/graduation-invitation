@@ -2,11 +2,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import confetti from "canvas-confetti";
 import {
   ArrowLeft,
-  CalendarDays,
   MapPin,
   Clock,
   GraduationCap,
@@ -15,6 +14,9 @@ import {
   CheckCircle2,
   LoaderCircle,
   Sparkles,
+  PartyPopper,
+  HeartHandshake,
+  Sparkle,
 } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
@@ -136,261 +138,214 @@ export default function InvitationPage() {
       </nav>
 
       {/* Hero */}
-      <section className="relative px-5 pt-12 pb-20 sm:pt-20">
-
-        <div className="pointer-events-none absolute top-10 left-10 h-40 w-40 rounded-full bg-sky-200/40 blur-3xl" />
-
+      <section className="relative overflow-hidden px-5 pb-20 pt-8 sm:pb-28 sm:pt-14">
         <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9 }}
-          className="relative mx-auto max-w-3xl text-center"
-        >
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-sky-100 bg-white/70 px-5 py-2 text-xs tracking-[0.2em] text-sky-600 uppercase">
-            <Sparkles size={14} />
-            DẤU MỐC ĐÁNG NHỚ
-          </div>
-
-          <div className="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-full border border-sky-100 bg-white shadow-xl shadow-sky-100">
-            <GraduationCap size={48} strokeWidth={1.2} className="text-sky-500" />
-          </div>
-
-          <p className="mb-4 text-sm tracking-[0.25em] uppercase text-slate-400">
-            THƯ MỜI DÀNH CHO
-          </p>
-
-          <h1 className="font-serif text-4xl leading-tight text-slate-800 sm:text-6xl">
-            {guest.fullName}
-          </h1>
-
-          <div className="mx-auto my-8 h-px w-24 bg-sky-300" />
-
-          <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-slate-500 sm:text-base">
-            Sau những ngày tháng học tập và nỗ lực,
-            một hành trình mới đang mở ra.
-            Mình rất mong được chia sẻ khoảnh khắc đặc biệt
-            này cùng bạn.
-          </p>
-        </motion.div>
-      </section>
-
-      {/* Event information */}
-      <section className="px-5 pb-20">
+          aria-hidden="true"
+          animate={{ y: [0, -18, 0], x: [0, 10, 0] }}
+          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full bg-sky-200/50 blur-3xl"
+        />
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="glass-card mx-auto max-w-4xl rounded-[30px] p-8 sm:p-12"
-        >
-          <div className="mb-10 text-center">
-            <p className="text-xs tracking-[0.25em] uppercase text-sky-600">
-              BUỔI LỄ
+          aria-hidden="true"
+          animate={{ y: [0, 16, 0], x: [0, -12, 0] }}
+          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -right-20 bottom-4 h-80 w-80 rounded-full bg-blue-200/40 blur-3xl"
+        />
+
+        <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+          <motion.div
+            initial={{ opacity: 0, x: -44 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="text-center lg:text-left"
+          >
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-sky-100 bg-white/75 px-5 py-2 text-xs tracking-[0.2em] text-sky-600 shadow-sm uppercase">
+              <Sparkles size={14} /> DẤU MỐC ĐÁNG NHỚ
+            </div>
+            <p className="mb-4 text-xs font-semibold tracking-[0.28em] text-slate-400 uppercase sm:text-sm">
+              THƯ MỜI DÀNH RIÊNG CHO
             </p>
+            <motion.h1
+              initial={{ opacity: 0, y: 18, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ delay: 0.2, duration: 0.8 }}
+              className="font-serif text-5xl leading-[1.1] text-slate-800 sm:text-6xl lg:text-7xl"
+            >
+              {guest.fullName}
+              <span className="mt-2 block text-3xl italic text-sky-600 sm:text-4xl lg:text-5xl">thân mến</span>
+            </motion.h1>
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: 88 }}
+              transition={{ delay: 0.55, duration: 0.7 }}
+              className="mx-auto my-7 h-px bg-sky-300 lg:mx-0"
+            />
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45, duration: 0.75 }}
+              className="mx-auto max-w-xl text-base leading-8 text-slate-600 sm:text-lg lg:mx-0"
+            >
+              Một hành trình học tập với biết bao kỷ niệm, thử thách và nỗ lực đã khép lại và giờ đây, khoảnh khắc đánh dấu cột mốc đáng nhớ ấy cũng đã đến. Quốc Kiệt rất vui khi được chia sẻ niềm vui này và trân trọng mời bạn đến tham dự Lễ tốt nghiệp, cùng chứng kiến khoảnh khắc đáng nhớ này với Quốc Kiệt nhé!
+            </motion.p>
+          </motion.div>
 
-            <h2 className="mt-3 font-serif text-3xl text-slate-800 sm:text-4xl">
-              Lễ tốt nghiệp
-            </h2>
-          </div>
-
-          <div className="grid gap-8 sm:grid-cols-3">
-
-            <div className="text-center">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-50 text-sky-600">
-                <CalendarDays size={25} />
+          <motion.div
+            initial={{ opacity: 0, scale: 0.84, rotate: 4, y: 24 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
+            transition={{ delay: 0.25, duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mx-auto w-full max-w-sm"
+          >
+            <motion.div
+              aria-hidden="true"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
+              className="absolute -inset-5 rounded-[2.5rem] border border-dashed border-sky-300/70"
+            />
+            <div className="relative overflow-hidden rounded-[2rem] border border-white bg-gradient-to-br from-white via-sky-50 to-blue-100 p-8 shadow-[0_30px_90px_-35px_rgba(56,130,180,0.45)] sm:p-10">
+              <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full border border-sky-200/80" />
+              <div className="absolute -right-6 -top-6 h-28 w-28 rounded-full border border-sky-200/80" />
+              <motion.div
+                animate={{ y: [0, -7, 0], rotate: [0, -4, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="relative mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-[26px] bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-xl shadow-sky-300/50"
+              >
+                <GraduationCap size={42} strokeWidth={1.5} />
+              </motion.div>
+              <div className="relative text-center">
+                <p className="text-xs font-semibold tracking-[0.3em] text-sky-600 uppercase">CÙNG CHUNG VUI</p>
+                <p className="mt-5 font-serif text-3xl leading-tight text-slate-800">Lễ tốt nghiệp</p>
+                <div className="mx-auto my-6 flex items-center justify-center gap-3 text-sky-400">
+                  <span className="h-px w-10 bg-sky-200" /><Sparkle size={15} /><span className="h-px w-10 bg-sky-200" />
+                </div>
+                <p className="font-serif text-5xl text-slate-800">
+                  {new Date(`${siteConfig.graduation.date}T00:00:00`).getDate()}
+                  <span className="ml-2 text-xl text-sky-600">tháng {new Date(`${siteConfig.graduation.date}T00:00:00`).getMonth() + 1}</span>
+                </p>
+                <p className="mt-2 text-sm tracking-[0.2em] text-slate-500">{new Date(`${siteConfig.graduation.date}T00:00:00`).getFullYear()}</p>
+                <div className="mt-7 inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm">
+                  <Clock size={15} className="text-sky-600" /> {siteConfig.graduation.time}
+                </div>
+                <div className="mx-auto my-6 h-px w-16 bg-sky-200" />
+                <div className="flex items-start justify-center gap-2.5 text-left">
+                  <MapPin size={17} className="mt-0.5 shrink-0 text-sky-600" />
+                  <div>
+                    <p className="text-sm font-semibold leading-5 text-slate-700">{siteConfig.graduation.location}</p>
+                    <p className="mt-1 text-xs leading-5 text-slate-500">{siteConfig.graduation.address}</p>
+                  </div>
+                </div>
               </div>
-              <p className="text-xs uppercase tracking-widest text-slate-400">
-                Ngày
-              </p>
-              <p className="mt-2 font-semibold text-slate-700">
-                {new Date(
-                  `${siteConfig.graduation.date}T00:00:00`
-                ).toLocaleDateString("vi-VN", {
-                  day: "2-digit",
-                  month: "2-digit",
-                  year: "numeric",
-                })}
-              </p>
             </div>
-
-            <div className="text-center">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-50 text-sky-600">
-                <Clock size={25} />
-              </div>
-              <p className="text-xs uppercase tracking-widest text-slate-400">
-                Thời gian
-              </p>
-              <p className="mt-2 font-semibold text-slate-700">
-                {siteConfig.graduation.time}
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-50 text-sky-600">
-                <MapPin size={25} />
-              </div>
-              <p className="text-xs uppercase tracking-widest text-slate-400">
-                Địa điểm
-              </p>
-              <p className="mt-2 font-semibold text-slate-700">
-                {siteConfig.graduation.location}
-              </p>
-            </div>
-
-          </div>
-
-          <div className="mt-10 border-t border-sky-100 pt-7 text-center">
-            <p className="text-sm text-slate-500">
-              {siteConfig.graduation.address}
-            </p>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </section>
 
       {/* RSVP */}
       <section id="rsvp" className="px-5 pb-24">
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="glass-card mx-auto max-w-2xl rounded-[30px] p-7 sm:p-12"
-        >
-
-          {!success ? (
-            <>
-              <div className="mb-9 text-center">
-                <Heart size={28} className="mx-auto mb-4 text-sky-500" />
-
-                <h2 className="font-serif text-3xl text-slate-800">
-                  Bạn sẽ đến chung vui chứ?
-                </h2>
-
-                <p className="mt-3 text-sm text-slate-500">
-                  Sự hiện diện của bạn sẽ làm ngày đặc biệt này
-                  trở nên ý nghĩa hơn.
-                </p>
-              </div>
-
-              <form onSubmit={handleRSVP}>
-
-                <p className="mb-4 text-sm font-semibold text-slate-700">
-                  Bạn có thể tham dự buổi lễ không?
-                </p>
-
-                <div className="grid gap-3 sm:grid-cols-2">
-
-                  <button
-                    type="button"
-                    onClick={() => setAttendance("yes")}
-                    className={`rounded-2xl border p-5 text-left transition ${
-                      attendance === "yes"
-                        ? "border-sky-400 bg-sky-50 ring-2 ring-sky-100"
-                        : "border-slate-100 bg-white/70 hover:border-sky-200"
-                    }`}
-                  >
-                    <span className="text-2xl">🎓</span>
-                    <p className="mt-3 font-semibold text-slate-700">
-                      Có, mình sẽ đến!
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Hẹn gặp bạn tại buổi lễ.
-                    </p>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setAttendance("no")}
-                    className={`rounded-2xl border p-5 text-left transition ${
-                      attendance === "no"
-                        ? "border-sky-400 bg-sky-50 ring-2 ring-sky-100"
-                        : "border-slate-100 bg-white/70 hover:border-sky-200"
-                    }`}
-                  >
-                    <span className="text-2xl">💌</span>
-                    <p className="mt-3 font-semibold text-slate-700">
-                      Rất tiếc, mình không thể.
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Mình sẽ gửi lời chúc đến bạn.
-                    </p>
-                  </button>
-
-                </div>
-
-                <div className="mt-8">
-                  <label className="mb-3 block text-sm font-semibold text-slate-700">
-                    Gửi lời nhắn đến {siteConfig.graduateName}
-                  </label>
-
-                  <textarea
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Một lời chúc, một lời nhắn hoặc một kỷ niệm..."
-                    maxLength={2000}
-                    rows={5}
-                    className="w-full resize-none rounded-2xl border border-sky-100 bg-white/80 p-5 text-sm text-slate-700 transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
-                  />
-
-                  <p className="mt-2 text-right text-xs text-slate-400">
-                    {message.length}/2000
-                  </p>
-                </div>
-
-                {error && (
-                  <p className="mt-4 text-sm text-red-500">
-                    {error}
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={loading || !attendance}
-                  className="blue-gradient mt-6 flex w-full items-center justify-center gap-3 rounded-2xl py-4 font-semibold text-white shadow-lg shadow-sky-200 transition hover:-translate-y-1 disabled:translate-y-0"
+        {!success ? (
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto grid max-w-5xl overflow-hidden rounded-[32px] bg-white shadow-[0_28px_90px_-45px_rgba(48,115,160,0.45)] ring-1 ring-sky-100 lg:grid-cols-[0.82fr_1.18fr]"
+          >
+            <div className="relative flex items-center overflow-hidden bg-gradient-to-br from-sky-500 via-sky-600 to-blue-700 px-7 py-9 text-white sm:px-9 sm:py-10">
+              <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full border border-white/15" />
+              <div className="absolute -right-6 -top-10 h-40 w-40 rounded-full border border-white/15" />
+              <div className="relative max-w-sm">
+                <motion.div
+                  animate={{ y: [0, -2, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                  className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25"
                 >
-                  {loading ? (
-                    <>
-                      <LoaderCircle size={19} className="animate-spin" />
-                      Đang gửi...
-                    </>
-                  ) : (
-                    <>
-                      Gửi xác nhận
-                      <Send size={18} />
-                    </>
-                  )}
-                </button>
+                  <Heart size={23} />
+                </motion.div>
+                <h2 className="font-serif text-[1.35rem] leading-snug sm:text-[1.65rem]">
+                  Sự hiện diện của bạn sẽ làm ngày đặc biệt này trở nên ý nghĩa hơn.
+                </h2>
+              </div>
+            </div>
 
-              </form>
-            </>
-          ) : (
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="py-8 text-center"
-            >
-              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-sky-50 text-sky-500">
-                <CheckCircle2 size={48} />
+            <form onSubmit={handleRSVP} className="p-7 sm:p-10 lg:p-12">
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <motion.button
+                  type="button"
+                  onClick={() => setAttendance("yes")}
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.98 }}
+                  className={`flex min-h-16 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition ${attendance === "yes" ? "border-emerald-400 bg-emerald-50 text-emerald-800 shadow-sm shadow-emerald-100" : "border-slate-200 bg-white text-slate-600 hover:border-emerald-200 hover:bg-emerald-50/50"}`}
+                >
+                  <PartyPopper size={20} className={attendance === "yes" ? "text-emerald-600" : "text-slate-400"} />
+                  <span className="flex-1 text-sm font-semibold">Có, mình sẽ đến</span>
+                  <AnimatePresence>
+                    {attendance === "yes" && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}><CheckCircle2 size={18} /></motion.span>}
+                  </AnimatePresence>
+                </motion.button>
+                <motion.button
+                  type="button"
+                  onClick={() => setAttendance("no")}
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.98 }}
+                  className={`flex min-h-16 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition ${attendance === "no" ? "border-rose-300 bg-rose-50 text-rose-800 shadow-sm shadow-rose-100" : "border-slate-200 bg-white text-slate-600 hover:border-rose-200 hover:bg-rose-50/50"}`}
+                >
+                  <HeartHandshake size={20} className={attendance === "no" ? "text-rose-500" : "text-slate-400"} />
+                  <span className="flex-1 text-sm font-semibold">Rất tiếc, mình không thể sắp xếp</span>
+                  <AnimatePresence>
+                    {attendance === "no" && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}><CheckCircle2 size={18} /></motion.span>}
+                  </AnimatePresence>
+                </motion.button>
               </div>
 
-              <h2 className="font-serif text-3xl text-slate-800">
-                Cảm ơn bạn!
-              </h2>
+              <div className="mt-8">
+                <label htmlFor="rsvp-message" className="text-sm font-semibold text-slate-700">
+                  Gửi lời nhắn đến {siteConfig.graduateName}
+                  <span className="ml-2 font-normal text-slate-400">(không bắt buộc)</span>
+                </label>
+                <textarea
+                  id="rsvp-message"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Viết đôi lời chúc..."
+                  maxLength={2000}
+                  rows={3}
+                  className="mt-3 w-full resize-none rounded-xl border-0 border-b-2 border-slate-200 bg-slate-50/70 px-4 py-3 text-sm leading-6 text-slate-700 transition placeholder:text-slate-400 focus:border-sky-400 focus:bg-sky-50/60 focus:ring-0"
+                />
+                <motion.p key={message.length} initial={{ opacity: 0.5 }} animate={{ opacity: 1 }} className="mt-1 text-right text-xs text-slate-400">{message.length}/2000</motion.p>
+              </div>
 
-              <p className="mt-5 text-base leading-8 text-slate-500">
-                {attendance === "yes"
-                  ? "Mình rất vui vì bạn sẽ cùng chia sẻ khoảnh khắc đặc biệt này. Hẹn gặp bạn nhé!"
-                  : "Cảm ơn bạn đã gửi lời phản hồi. Dù không thể gặp nhau trong dịp này, mình vẫn rất trân trọng tình cảm của bạn."}
-              </p>
+              {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
 
-              <p className="mt-6 font-serif text-xl italic text-sky-600">
-                Thân mến, {siteConfig.graduateName}
-              </p>
+              <motion.button
+                type="submit"
+                disabled={loading || !attendance}
+                whileHover={attendance && !loading ? { y: -2 } : undefined}
+                whileTap={attendance && !loading ? { scale: 0.99 } : undefined}
+                className={`mt-5 flex w-full items-center justify-center gap-3 rounded-xl px-5 py-4 font-semibold text-white transition ${attendance ? "bg-gradient-to-r from-sky-600 to-blue-600 shadow-lg shadow-sky-200 hover:shadow-xl" : "bg-slate-300"}`}
+              >
+                {loading ? <><LoaderCircle size={19} className="animate-spin" /> Đang gửi...</> : <>Gửi lời xác nhận <Send size={18} /></>}
+              </motion.button>
+            </form>
+          </motion.div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92, y: 18 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="glass-card mx-auto max-w-3xl rounded-[32px] px-8 py-12 text-center sm:px-14"
+          >
+            <motion.div initial={{ scale: 0 }} animate={{ scale: 1, rotate: [0, -8, 0] }} transition={{ type: "spring", delay: 0.15 }} className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-sky-50 text-sky-500">
+              <CheckCircle2 size={48} />
             </motion.div>
-
-          )}
-
-        </motion.div>
+            <h2 className="font-serif text-3xl text-slate-800">Cảm ơn bạn!</h2>
+            <p className="mt-5 text-base leading-8 text-slate-500">
+              {attendance === "yes"
+                ? "Mình rất vui vì bạn sẽ cùng chia sẻ khoảnh khắc đặc biệt này. Hẹn gặp bạn nhé!"
+                : "Dù không thể gặp nhau trong dịp này, mình vẫn rất trân trọng tình cảm của bạn. Hẹn gặp lại bạn vào một dịp gần nhất nhé!"}
+            </p>
+            <p className="mt-6 font-serif text-xl italic text-sky-600">Thân mến, {siteConfig.graduateName}</p>
+          </motion.div>
+        )}
       </section>
 
       {/* Footer */}
