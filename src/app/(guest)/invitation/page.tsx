@@ -172,6 +172,14 @@ export default function InvitationPage() {
                   <div>
                     <p className="text-sm font-semibold leading-5 text-slate-700">{siteConfig.graduation.location}</p>
                     <p className="mt-1 text-xs leading-5 text-slate-500">{siteConfig.graduation.address}</p>
+                    <a
+                      href="https://maps.app.goo.gl/7vaR37gd7acY33DDA"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-1 inline-block text-xs font-medium text-sky-600 underline decoration-sky-300 underline-offset-2 transition hover:text-sky-800"
+                    >
+                      Xem trên bản đồ
+                    </a>
                   </div>
                 </div>
               </div>
