@@ -14,5 +14,5 @@ export const siteConfig = {
   },
 
   quote: "Những điều tuyệt vời nhất vẫn đang chờ phía trước.",
-  footer: "Gửi bạn bằng tất cả yêu thương và lòng biết ơn.",
+  footer: "Gửi bạn bằng tất cả yêu thương và lòng biết ơn từ Quốc Kiệt.",
 };

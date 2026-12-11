@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { Send } from "lucide-react";
+import { CheckCircle2, Pencil, Send } from "lucide-react";
 import {
   ArrowLeft,
   MapPin,
@@ -21,7 +21,10 @@ export default function InvitationPage() {
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [justSubmitted, setJustSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [loadingMessage, setLoadingMessage] = useState(true);
 
   async function handleMessageSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -42,6 +45,8 @@ export default function InvitationPage() {
       }
 
       setSent(true);
+      setEditing(false);
+      setJustSubmitted(true);
     } catch {
       setError("Không thể kết nối máy chủ. Vui lòng thử lại.");
     } finally {
@@ -57,7 +62,23 @@ export default function InvitationPage() {
       }
 
       setGuestName(JSON.parse(guestData).fullName ?? "");
-      setAccessToken(sessionStorage.getItem("graduation_token") ?? "");
+      const token = sessionStorage.getItem("graduation_token") ?? "";
+      setAccessToken(token);
+
+      if (token) {
+        void fetch(`/api/rsvp?accessToken=${encodeURIComponent(token)}`)
+          .then((response) => response.json())
+          .then((result) => {
+            if (result.success && typeof result.message === "string" && result.message.trim()) {
+              setMessage(result.message);
+              setSent(true);
+            }
+          })
+          .catch(() => setError("Không thể tải lời nhắn đã gửi."))
+          .finally(() => setLoadingMessage(false));
+      } else {
+        setLoadingMessage(false);
+      }
     } catch {
       sessionStorage.removeItem("graduation_guest");
       window.location.replace("/");
@@ -198,30 +219,59 @@ export default function InvitationPage() {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto max-w-3xl rounded-[32px] bg-white p-7 shadow-[0_28px_90px_-45px_rgba(48,115,160,0.45)] ring-1 ring-sky-100 sm:p-10 lg:p-12"
         >
-          <form onSubmit={handleMessageSubmit}>
-            <label htmlFor="guest-message" className="text-sm font-semibold text-slate-700">
-              Cùng gửi lời nhắn nhủ đến mình nhé...
-            </label>
-            <textarea
-              id="guest-message"
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
-              maxLength={2000}
-              rows={4}
-              className="mt-3 w-full resize-none rounded-xl border-0 border-b-2 border-slate-200 bg-slate-50/70 px-4 py-3 text-sm leading-6 text-slate-700 transition placeholder:text-slate-400 focus:border-sky-400 focus:bg-sky-50/60 focus:ring-0"
-            />
-            <p className="mt-1 text-right text-xs text-slate-400">{message.length}/2000</p>
-            {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
-            {sent && <p className="mt-3 text-sm text-emerald-600">Cảm ơn bạn đã gửi lời nhắn!</p>}
-            <button
-              type="submit"
-              disabled={sending || sent || !message.trim()}
-              className={`mt-5 flex w-full items-center justify-center gap-3 rounded-xl px-5 py-4 font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60 ${message.trim() ? "bg-gradient-to-r from-sky-600 to-blue-600 shadow-lg shadow-sky-200 hover:shadow-xl" : "bg-slate-300"}`}
-            >
-              {sending ? "Đang gửi..." : sent ? "Đã gửi lời nhắn" : "Gửi lời nhắn"}
-              <Send size={18} />
-            </button>
-          </form>
+          {loadingMessage ? (
+            <p className="py-10 text-center text-sm text-slate-500">Đang tải lời nhắn...</p>
+          ) : justSubmitted ? (
+            <div className="py-6 text-center">
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-sky-50 text-sky-500">
+                <CheckCircle2 size={40} />
+              </div>
+              <h2 className="font-serif text-3xl text-slate-800">Cảm ơn bạn!</h2>
+              <p className="mt-4 text-base leading-7 text-slate-500">Lời nhắn của bạn đã được gửi. Mình rất trân trọng tình cảm của bạn!</p>
+              <p className="mt-5 font-serif text-lg italic text-sky-600">Thân mến, {siteConfig.graduateName}</p>
+            </div>
+          ) : sent && !editing ? (
+            <div>
+              <p className="text-sm font-semibold text-slate-700">Lời nhắn của bạn</p>
+              <div className="relative mt-3 rounded-xl bg-slate-50 px-4 py-3 pr-12">
+                <p className="whitespace-pre-wrap text-sm leading-6 text-slate-700">{message}</p>
+                <button
+                  type="button"
+                  onClick={() => setEditing(true)}
+                  aria-label="Chỉnh sửa lời nhắn"
+                  title="Chỉnh sửa lời nhắn"
+                  className="absolute right-2 top-2 rounded-lg p-2 text-sky-600 transition hover:bg-sky-100 hover:text-sky-800 focus-visible:outline-2 focus-visible:outline-sky-500"
+                >
+                  <Pencil size={16} />
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleMessageSubmit}>
+              <label htmlFor="guest-message" className="text-sm font-semibold text-slate-700">
+                Cùng gửi lời nhắn nhủ đến mình nhé...
+              </label>
+              <textarea
+                id="guest-message"
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+                placeholder="Nhập lời nhắn của bạn..."
+                maxLength={2000}
+                rows={4}
+                className="mt-3 w-full resize-none rounded-xl border-0 border-b-2 border-slate-200 bg-slate-50/70 px-4 py-3 text-sm leading-6 text-slate-700 transition placeholder:text-slate-400 focus:border-sky-400 focus:bg-sky-50/60 focus:ring-0"
+              />
+              <p className="mt-1 text-right text-xs text-slate-400">{message.length}/2000</p>
+              {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
+              <button
+                type="submit"
+                disabled={sending || !message.trim()}
+                className={`mt-5 flex w-full items-center justify-center gap-3 rounded-xl px-5 py-4 font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60 ${message.trim() ? "bg-gradient-to-r from-sky-600 to-blue-600 shadow-lg shadow-sky-200 hover:shadow-xl" : "bg-slate-300"}`}
+              >
+                {sending ? "Đang gửi..." : sent ? "Gửi lại lời nhắn" : "Gửi lời nhắn"}
+                <Send size={18} />
+              </button>
+            </form>
+          )}
         </motion.div>
       </section>
       {/* Footer */}
