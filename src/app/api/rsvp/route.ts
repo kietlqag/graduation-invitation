@@ -7,7 +7,6 @@ import { verifyRSVPToken } from "@/app/lib/rsvp-token";
 
 const rsvpSchema = z.object({
   accessToken: z.string().min(1),
-  attendance: z.enum(["yes", "no"]),
   message: z.string().trim().max(2000).optional().default(""),
 });
 
@@ -26,7 +25,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { accessToken, attendance, message } = validation.data;
+    const { accessToken, message } = validation.data;
 
     // Kiểm tra token
     const payload = verifyRSVPToken(accessToken);
@@ -64,7 +63,6 @@ export async function POST(request: NextRequest) {
       .upsert(
         {
           guest_id: payload.guestId,
-          attendance,
           message: message || null,
         },
         {
