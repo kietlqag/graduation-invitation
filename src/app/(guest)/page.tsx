@@ -2,15 +2,16 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "motion/react";
 import {
   ArrowRight,
-  GraduationCap,
   Mail,
   Sparkles,
   LoaderCircle,
 } from "lucide-react";
 
+import logo from "@/assets/logo.png";
 import { siteConfig } from "@/config/site";
 
 export default function WelcomePage() {
@@ -149,9 +150,9 @@ export default function WelcomePage() {
             initial={{ scale: 0.7, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-2xl blue-gradient text-white shadow-lg"
+            className="mx-auto mb-4 flex w-72 items-center justify-center"
           >
-            <GraduationCap size={34} />
+            <Image src={logo} alt="Logo lễ tốt nghiệp Lê Quốc Kiệt" className="h-auto w-full" priority />
           </motion.div>
 
           <div className="flex items-center justify-center gap-2 mb-5">
