@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { CheckCircle2, Pencil, Send } from "lucide-react";
+import { CheckCircle2, Pencil, Send, Heart } from "lucide-react";
 import { MapPin, Clock, GraduationCap } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
@@ -191,13 +191,24 @@ export default function InvitationPage() {
 
 
       {/* Guest message */}
-      <section className="px-5 pb-24">
+      <section className="relative overflow-hidden px-5 pb-24 pt-6 sm:pt-10">
+        <motion.div aria-hidden="true" animate={{ x: [0, 35, -15, 0], y: [0, -18, 12, 0], scale: [1, 1.12, 0.92, 1] }} transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }} className="pointer-events-none absolute left-[4%] top-24 h-64 w-64 rounded-full bg-sky-200/35 blur-3xl" />
+        <motion.div aria-hidden="true" animate={{ x: [0, -30, 12, 0], y: [0, 15, -20, 0], scale: [1, 0.9, 1.15, 1] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 1 }} className="pointer-events-none absolute right-[3%] bottom-20 h-72 w-72 rounded-full bg-blue-200/35 blur-3xl" />
+        {[
+          { left: "13%", top: "28%", delay: 0, duration: 5.2 },
+          { left: "23%", top: "72%", delay: 1.2, duration: 6.1 },
+          { right: "15%", top: "35%", delay: 0.7, duration: 5.8 },
+          { right: "24%", top: "78%", delay: 1.8, duration: 6.5 },
+          { left: "8%", top: "55%", delay: 2.2, duration: 5.5 },
+          { right: "8%", top: "58%", delay: 1.4, duration: 6.3 },
+        ].map((particle, index) => <motion.span key={index} aria-hidden="true" animate={{ y: [0, -22, 0], x: [0, index % 2 ? 10 : -8, 0], opacity: [0.15, 0.9, 0.2], scale: [0.6, 1.25, 0.7], rotate: [0, 90, 180] }} transition={{ duration: particle.duration, repeat: Infinity, ease: "easeInOut", delay: particle.delay }} style={{ left: particle.left, right: particle.right, top: particle.top }} className="pointer-events-none absolute z-0 h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_12px_3px_rgba(56,189,248,0.8)]" />)}
+        <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="relative z-10 mx-auto mb-7 flex max-w-3xl items-center justify-center gap-2 text-sky-600"><span className="h-px w-10 bg-sky-200" /><motion.span animate={{ scale: [1, 1.22, 1] }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}><Heart size={16} /></motion.span><span className="text-xs font-semibold tracking-[0.18em] uppercase">Lời nhắn gửi yêu thương</span><motion.span animate={{ scale: [1, 1.22, 1] }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}><Heart size={16} /></motion.span><span className="h-px w-10 bg-sky-200" /></motion.div>
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto max-w-3xl rounded-[32px] bg-white p-7 shadow-[0_28px_90px_-45px_rgba(48,115,160,0.45)] ring-1 ring-sky-100 sm:p-10 lg:p-12"
+          className="relative z-10 mx-auto max-w-3xl rounded-[32px] border border-white/80 bg-white/95 p-7 shadow-[0_28px_90px_-35px_rgba(48,115,160,0.35)] ring-1 ring-sky-100 sm:p-10 lg:p-12"
         >
           {loadingMessage ? (
             <p className="py-10 text-center text-sm text-slate-500">Đang tải lời nhắn...</p>

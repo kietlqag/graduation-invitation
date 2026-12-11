@@ -100,10 +100,15 @@ export default function WelcomePage() {
                 transition={{ delay: 1.05, duration: 0.8, ease: "easeOut" }}
                 className="absolute left-7 right-7 top-4 z-10 flex h-28 items-center justify-center rounded-t-xl border border-sky-200 bg-white shadow-lg"
               >
-                <div className="text-center">
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1.85, duration: 0.55, ease: "easeOut" }}
+                  className="text-center"
+                >
                   <GraduationCap className="mx-auto mb-2 text-sky-500" size={30} />
                   <span className="font-serif text-sm text-slate-700">Thư mời tốt nghiệp</span>
-                </div>
+                </motion.div>
               </motion.div>
               <div className="absolute inset-x-0 bottom-0 h-28 rounded-b-2xl border border-sky-200 bg-gradient-to-br from-sky-100 to-blue-200 shadow-xl" />
               <motion.div
