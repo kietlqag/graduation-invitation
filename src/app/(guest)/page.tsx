@@ -156,12 +156,10 @@ export default function WelcomePage() {
             <Image src={logo} alt="Logo lễ tốt nghiệp Lê Quốc Kiệt" className="h-auto w-full" priority />
           </motion.div>
 
-          <div className="flex items-center justify-center gap-2 mb-5">
-            <Sparkles size={15} className="text-sky-500" />
-            <span className="text-xs tracking-[0.3em] uppercase text-sky-600 font-semibold">
+          <div className="mb-5 flex items-center justify-center">
+            <span className="font-sans text-xs font-semibold tracking-[0.18em] text-sky-600 uppercase">
               TRÂN TRỌNG KÍNH MỜI
             </span>
-            <Sparkles size={15} className="text-sky-500" />
           </div>
 
           <h1 className="text-4xl sm:text-5xl text-slate-800 leading-tight mb-5">

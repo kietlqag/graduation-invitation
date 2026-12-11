@@ -9,8 +9,6 @@ import {
   MapPin,
   Clock,
   GraduationCap,
-  Sparkles,
-  Sparkle,
 } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
@@ -126,10 +124,10 @@ export default function InvitationPage() {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="text-center lg:text-left"
           >
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-sky-100 bg-white/75 px-5 py-2 text-xs tracking-[0.2em] text-sky-600 shadow-sm uppercase">
-              <Sparkles size={14} /> DẤU MỐC ĐÁNG NHỚ
+            <div className="mb-7 inline-flex items-center rounded-full border border-sky-100 bg-white/75 px-5 py-2 font-sans text-xs font-semibold tracking-[0.18em] text-sky-600 shadow-sm uppercase">
+              DẤU MỐC ĐÁNG NHỚ
             </div>
-            <p className="mb-4 text-xs font-semibold tracking-[0.28em] text-slate-400 uppercase sm:text-sm">
+            <p className="mb-4 font-sans text-xs font-semibold tracking-[0.18em] text-slate-400 uppercase sm:text-sm">
               THƯ MỜI DÀNH RIÊNG CHO
             </p>
             <motion.h1
@@ -173,10 +171,10 @@ export default function InvitationPage() {
               <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full border border-sky-200/80" />
               <div className="absolute -right-6 -top-6 h-28 w-28 rounded-full border border-sky-200/80" />
               <div className="relative text-center">
-                <p className="text-xs font-semibold tracking-[0.3em] text-sky-600 uppercase">THÂN MỜI BẠN ĐẾN DỰ</p>
+                <p className="font-sans text-xs font-semibold tracking-[0.18em] text-sky-600 uppercase">THÂN MỜI BẠN ĐẾN DỰ</p>
                 <p className="mt-5 font-serif text-3xl leading-tight text-slate-800">Lễ tốt nghiệp</p>
                 <div className="mx-auto my-6 flex items-center justify-center gap-3 text-sky-400">
-                  <span className="h-px w-10 bg-sky-200" /><Sparkle size={15} /><span className="h-px w-10 bg-sky-200" />
+                  <span className="h-px w-10 bg-sky-200" /><span className="h-px w-10 bg-sky-200" />
                 </div>
                 <p className="mb-1 font-serif text-lg font-medium tracking-wide text-sky-700">Thứ Sáu</p>
                 <p className="font-serif text-5xl text-slate-800">
@@ -232,7 +230,7 @@ export default function InvitationPage() {
             </div>
           ) : sent && !editing ? (
             <div>
-              <p className="text-sm font-semibold text-slate-700">Lời nhắn của bạn</p>
+              <p className="text-sm font-medium leading-5 tracking-normal text-slate-700">Lời nhắn của bạn</p>
               <div className="relative mt-3 rounded-xl bg-slate-50 px-4 py-3 pr-12">
                 <p className="whitespace-pre-wrap text-sm leading-6 text-slate-700">{message}</p>
                 <button
