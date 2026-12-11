@@ -7,7 +7,6 @@ import { CheckCircle2, Pencil, Send, Heart } from "lucide-react";
 import { MapPin, Clock, GraduationCap } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
-import { GuestNav } from "../guest-nav";
 
 export default function InvitationPage() {
   const [guestName, setGuestName] = useState("");
@@ -82,7 +81,6 @@ export default function InvitationPage() {
   return (
     <main className="graduation-bg min-h-screen overflow-hidden">
 
-      <GuestNav active="invitation" />
 
       {/* Hero */}
       <section className="relative overflow-hidden px-5 pb-20 pt-8 sm:pb-28 sm:pt-14">

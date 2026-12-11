@@ -2,14 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowLeft, GraduationCap, ChevronDown } from "lucide-react";
 
-export function GuestNav({ active }: { active: "invitation" | "party" | "moments" }) {
+export function GuestNav() {
+  const pathname = usePathname();
+  const active = pathname === "/party" ? "party" : pathname === "/moments" ? "moments" : "invitation";
   const [menuOpen, setMenuOpen] = useState(false);
-  return <nav className="mx-auto flex max-w-6xl items-center justify-between gap-5 px-6 py-6" aria-label="Điều hướng chính">
-    <Link href="/" aria-label="Quay lại trang chủ" className="text-slate-500 transition hover:text-sky-600"><ArrowLeft size={19} /></Link>
-    <div className="relative">
-      <button type="button" aria-expanded={menuOpen} aria-haspopup="true" onClick={() => setMenuOpen((open) => !open)} className="flex items-center gap-2 text-sky-600 transition hover:text-sky-700">
+  return <header className="sticky top-0 z-50 border-b border-sky-100/70 bg-[#f8fbff]/85 backdrop-blur-md">
+  <nav className="mx-auto grid h-[72px] w-full max-w-6xl grid-cols-[40px_minmax(0,1fr)_220px] items-center px-6" aria-label="Điều hướng chính">
+    <Link href="/" aria-label="Quay lại trang chủ" className="col-start-1 justify-self-start text-slate-500 transition hover:text-sky-600"><ArrowLeft size={19} /></Link>
+    <div className="relative col-start-3 w-[220px] justify-self-end">
+      <button type="button" aria-expanded={menuOpen} aria-haspopup="true" onClick={() => setMenuOpen((open) => !open)} className="flex w-full items-center justify-start gap-2 whitespace-nowrap text-sky-600 transition hover:text-sky-700">
         <GraduationCap size={22} /><span className="font-serif text-lg">Lễ tốt nghiệp</span><ChevronDown size={16} className={`transition-transform ${menuOpen ? "rotate-180" : ""}`} />
       </button>
       {menuOpen && <>
@@ -21,5 +25,6 @@ export function GuestNav({ active }: { active: "invitation" | "party" | "moments
         </div>
       </>}
     </div>
-  </nav>;
+  </nav>
+  </header>;
 }

@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { Camera } from "lucide-react";
-import { GuestNav } from "../guest-nav";
 
 export default function MomentsPage() {
   useEffect(() => {
@@ -12,7 +11,6 @@ export default function MomentsPage() {
   }, []);
 
   return <main className="graduation-bg min-h-screen px-4 pb-16">
-    <GuestNav active="moments" />
     <section className="px-1 pt-6 sm:px-5 sm:pt-12">
       <div className="mx-auto max-w-5xl">
         <header className="mb-8 text-center">

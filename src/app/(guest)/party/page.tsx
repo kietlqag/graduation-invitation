@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { CalendarDays, Check, Clock, MapPin, PartyPopper } from "lucide-react";
-import { GuestNav } from "../guest-nav";
 
 type PartySlot = { id: string; title: string; date: string; start_time: string; end_time: string; location: string; details: string };
 
@@ -77,7 +76,6 @@ export default function PartyPage() {
   }
 
   return <main className="graduation-bg min-h-screen px-4 pb-16">
-    <GuestNav active="party" />
     <section className="px-1 pt-6 sm:px-5 sm:pt-12">
       <div className="mx-auto max-w-5xl">
         <header className="mb-7 text-center"><div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-sky-600 shadow-sm ring-1 ring-sky-100"><PartyPopper size={27} /></div><p className="text-base text-sky-600">Gặp mặt sau buổi lễ</p><p className="mx-auto mt-3 max-w-2xl text-base leading-6 text-slate-500">Xem những khung giờ bạn được mời và xác nhận buổi nào bạn có thể tham gia.</p></header>
