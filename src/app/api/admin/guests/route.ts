@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
 
   const { data, error } = await supabaseAdmin
     .from("guests")
-    .select("id, full_name, email, invitation_email_sent, rsvps(message, attendance, updated_at)")
+    .select("id, full_name, email, invitation_email_sent, rsvps(message, updated_at)")
     .order("full_name", { ascending: true });
 
   if (error) {

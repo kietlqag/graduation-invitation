@@ -4,14 +4,10 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { CheckCircle2, Pencil, Send } from "lucide-react";
-import {
-  ArrowLeft,
-  MapPin,
-  Clock,
-  GraduationCap,
-} from "lucide-react";
+import { MapPin, Clock, GraduationCap } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
+import { GuestNav } from "../guest-nav";
 
 export default function InvitationPage() {
   const [guestName, setGuestName] = useState("");
@@ -86,21 +82,7 @@ export default function InvitationPage() {
   return (
     <main className="graduation-bg min-h-screen overflow-hidden">
 
-      {/* Navigation */}
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <a
-          href="/"
-          className="flex items-center gap-2 text-sm text-slate-500 hover:text-sky-600 transition"
-        >
-          <ArrowLeft size={17} />
-          Trang chủ
-        </a>
-
-        <div className="flex items-center gap-2 text-sky-600">
-          <GraduationCap size={22} />
-          <span className="font-serif text-lg">Lễ tốt nghiệp</span>
-        </div>
-      </nav>
+      <GuestNav active="invitation" />
 
       {/* Hero */}
       <section className="relative overflow-hidden px-5 pb-20 pt-8 sm:pb-28 sm:pt-14">
