@@ -15,9 +15,12 @@ const slotSchema = z.object({
 
 export async function GET(request: NextRequest) {
   if (!hasAdminSession(request)) return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
-  const { data, error } = await supabaseAdmin.from("party_schedule_slots").select("id, title, date, start_time, end_time, location, details, party_schedule_slot_guests(guest_id, guest:guests(id, full_name, email), party_schedule_responses(attending))").order("date").order("start_time");
-  if (error) {
-    console.error("Admin party schedule list error:", error);
+  const [{ data, error }, { data: noPartyRows, error: noPartyError }] = await Promise.all([
+    supabaseAdmin.from("party_schedule_slots").select("id, title, date, start_time, end_time, location, details, party_schedule_slot_guests(guest_id, guest:guests(id, full_name, email), party_schedule_responses(attending))").order("date").order("start_time"),
+    supabaseAdmin.from("party_schedule_guest_responses").select("guest:guests(id, full_name, email)").eq("not_attending_any", true),
+  ]);
+  if (error || noPartyError) {
+    console.error("Admin party schedule list error:", error || noPartyError);
     return NextResponse.json({ message: "Không thể tải lịch tiệc. Hãy chạy migration SQL party_schedule.sql trong thư mục supabase." }, { status: 500 });
   }
   const slots = (data ?? []).map(({ party_schedule_slot_guests, ...slot }) => {
@@ -31,7 +34,8 @@ export async function GET(request: NextRequest) {
       }),
     };
   });
-  return NextResponse.json({ slots });
+  const noPartyGuests = (noPartyRows ?? []).map((item) => Array.isArray(item.guest) ? item.guest[0] : item.guest).filter(Boolean);
+  return NextResponse.json({ slots, noPartyGuests });
 }
 
 export async function POST(request: NextRequest) {
@@ -70,15 +74,35 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ message: "Không thể cập nhật khung giờ tiệc." }, { status: 500 });
   }
 
-  const { error: deleteAudienceError } = await supabaseAdmin.from("party_schedule_slot_guests").delete().eq("slot_id", body.id);
-  if (deleteAudienceError) {
-    console.error("Admin party schedule audience update error:", deleteAudienceError);
-    return NextResponse.json({ message: "Không thể cập nhật danh sách khách được mời." }, { status: 500 });
+  const { data: currentAudience, error: currentAudienceError } = await supabaseAdmin
+    .from("party_schedule_slot_guests")
+    .select("guest_id")
+    .eq("slot_id", body.id);
+  if (currentAudienceError) {
+    console.error("Admin party schedule audience lookup error:", currentAudienceError);
+    return NextResponse.json({ message: "Không thể tải danh sách khách được mời." }, { status: 500 });
   }
-  if (guest_ids.length) {
-    const { error: insertAudienceError } = await supabaseAdmin.from("party_schedule_slot_guests").insert(guest_ids.map((guest_id) => ({ slot_id: body.id, guest_id })));
+
+  const currentIds = new Set((currentAudience ?? []).map((item) => item.guest_id));
+  const nextIds = new Set(guest_ids);
+  const removedIds = [...currentIds].filter((id) => !nextIds.has(id));
+  const addedIds = [...nextIds].filter((id) => !currentIds.has(id));
+
+  if (removedIds.length) {
+    const { error: deleteAudienceError } = await supabaseAdmin
+      .from("party_schedule_slot_guests")
+      .delete()
+      .eq("slot_id", body.id)
+      .in("guest_id", removedIds);
+    if (deleteAudienceError) {
+      console.error("Admin party schedule audience removal error:", deleteAudienceError);
+      return NextResponse.json({ message: "Không thể cập nhật danh sách khách được mời." }, { status: 500 });
+    }
+  }
+  if (addedIds.length) {
+    const { error: insertAudienceError } = await supabaseAdmin.from("party_schedule_slot_guests").insert(addedIds.map((guest_id) => ({ slot_id: body.id, guest_id })));
     if (insertAudienceError) {
-      console.error("Admin party schedule audience insert error:", insertAudienceError);
+      console.error("Admin party schedule audience addition error:", insertAudienceError);
       return NextResponse.json({ message: "Không thể cập nhật danh sách khách được mời." }, { status: 400 });
     }
   }
