@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { CheckCircle2, Pencil, Send, Heart } from "lucide-react";
-import { MapPin, Clock, GraduationCap } from "lucide-react";
+import { MapPin, Clock } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 
@@ -256,14 +256,8 @@ export default function InvitationPage() {
       </section>
       {/* Footer */}
       <footer className="border-t border-sky-100 px-5 py-10 text-center">
-        <GraduationCap size={27} className="mx-auto mb-3 text-sky-500" />
-
-        <p className="font-serif text-xl text-slate-700">
-          Những điều tuyệt vời nhất vẫn đang chờ phía trước.
-        </p>
-
         <p className="mt-3 text-xs tracking-wide text-slate-400">
-          {siteConfig.footer}
+          © {new Date(`${siteConfig.graduation.date}T00:00:00`).getFullYear()} {siteConfig.graduateName} · Made with my love.
         </p>
       </footer>
 
