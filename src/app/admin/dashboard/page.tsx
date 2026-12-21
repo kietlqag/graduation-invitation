@@ -3,7 +3,7 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarDays, Clock3, MapPin, Plus, Trash2, Pencil, X } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { MomentsAdminPanel } from "./moments-admin-panel";
 
 type Guest = {
   id: string;
@@ -22,7 +22,7 @@ export default function AdminDashboardPage() {
   const [guests, setGuests] = useState<Guest[]>([]);
   const [slots, setSlots] = useState<PartySlot[]>([]);
   const [noPartyGuests, setNoPartyGuests] = useState<NoPartyGuest[]>([]);
-  const [activeTab, setActiveTab] = useState<"guests" | "schedule">("guests");
+  const [activeTab, setActiveTab] = useState<"guests" | "schedule" | "moments">("guests");
   const [search, setSearch] = useState("");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -51,9 +51,12 @@ export default function AdminDashboardPage() {
   }, [router]);
 
   useEffect(() => {
-    Promise.all([loadGuests(), loadSlots()])
-      .catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "Có lỗi xảy ra."))
-      .finally(() => setLoading(false));
+    const timer = window.setTimeout(() => {
+      void Promise.all([loadGuests(), loadSlots()])
+        .catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "Có lỗi xảy ra."))
+        .finally(() => setLoading(false));
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [loadGuests, loadSlots]);
 
   const filteredGuests = useMemo(() => {
@@ -132,6 +135,7 @@ export default function AdminDashboardPage() {
         <nav aria-label="Các mục quản trị" className="mt-7 flex gap-2 border-b border-sky-200">
           <button type="button" role="tab" aria-selected={activeTab === "guests"} onClick={() => setActiveTab("guests")} className={`rounded-t-xl px-5 py-3 text-sm font-semibold transition ${activeTab === "guests" ? "border-b-2 border-sky-600 bg-white text-sky-800" : "text-slate-500 hover:bg-white/60 hover:text-slate-700"}`}>Khách mời</button>
           <button type="button" role="tab" aria-selected={activeTab === "schedule"} onClick={() => setActiveTab("schedule")} className={`rounded-t-xl px-5 py-3 text-sm font-semibold transition ${activeTab === "schedule" ? "border-b-2 border-sky-600 bg-white text-sky-800" : "text-slate-500 hover:bg-white/60 hover:text-slate-700"}`}>Lịch tiệc</button>
+          <button type="button" role="tab" aria-selected={activeTab === "moments"} onClick={() => setActiveTab("moments")} className={`rounded-t-xl px-5 py-3 text-sm font-semibold transition ${activeTab === "moments" ? "border-b-2 border-sky-600 bg-white text-sky-800" : "text-slate-500 hover:bg-white/60 hover:text-slate-700"}`}>Khoảnh khắc</button>
         </nav>
 
         {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
@@ -143,7 +147,7 @@ export default function AdminDashboardPage() {
           <section className="glass-card mt-6 rounded-3xl p-5 sm:p-7"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-serif text-xl text-slate-800">Danh sách khách mời</h2><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tìm tên hoặc email" className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 sm:w-72" /></div>
             {loading ? <p className="py-10 text-center text-slate-500">Đang tải danh sách...</p> : filteredGuests.length === 0 ? <p className="py-10 text-center text-slate-500">Chưa có khách mời phù hợp.</p> : <div className="mt-5 space-y-3">{filteredGuests.map((guest) => { const rsvp = Array.isArray(guest.rsvps) ? guest.rsvps[0] : guest.rsvps; return <article key={guest.id} className="rounded-2xl border border-sky-200 bg-sky-50/80 p-4 shadow-sm shadow-sky-100/70 sm:p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="font-semibold text-slate-800">{guest.full_name}</h3><p className="mt-1 text-sm text-slate-500">{guest.email}</p></div><div className="flex items-center gap-3"><label className="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={guest.invitation_email_sent} onChange={() => void handleInvitationEmailToggle(guest)} className="h-4 w-4 accent-sky-600" />Đã gửi mail mời</label><button onClick={() => void handleDeleteGuest(guest)} className="rounded-lg px-3 py-1.5 text-sm text-rose-600 hover:bg-rose-50">Xóa</button></div></div><div className="mt-4 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3"><p className="text-xs font-bold tracking-wide text-sky-800 uppercase">Lời chúc</p>{rsvp?.message?.trim() ? <p className="mt-2 whitespace-pre-wrap text-sm font-medium leading-6 text-slate-800">{rsvp.message}</p> : <p className="mt-2 text-sm italic text-slate-500">Chưa nhận được lời chúc</p>}</div></article>; })}</div>}
           </section>
-        </> : <section role="tabpanel" className="glass-card mt-6 rounded-3xl p-6 sm:p-8">
+        </> : activeTab === "moments" ? <MomentsAdminPanel guests={guests.map(({ id, full_name, email }) => ({ id, full_name, email }))} /> : <section role="tabpanel" className="glass-card mt-6 rounded-3xl p-6 sm:p-8">
           <div className="flex items-center gap-3"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-sky-700"><CalendarDays size={24} /></div><div><h2 className="mt-1 font-serif text-2xl text-slate-800">Lịch tiệc sau lễ</h2><p className="mt-1 text-sm text-slate-500">Tạo các khung giờ riêng và chọn nhóm khách được mời từng buổi.</p></div></div>
           <form onSubmit={handleSaveSlot} className="mt-7 space-y-5 rounded-2xl border border-sky-100 bg-white/70 p-5">
             <div className="flex items-center justify-between gap-3"><h3 className="font-semibold text-slate-800">{editingSlotId ? "Chỉnh sửa khung giờ tiệc" : "Thêm khung giờ tiệc"}</h3>{editingSlotId && <button type="button" onClick={handleCancelEdit} className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm text-slate-500 hover:bg-slate-100"><X size={16} />Hủy chỉnh sửa</button>}</div>
