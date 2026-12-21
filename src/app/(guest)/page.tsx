@@ -6,9 +6,7 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import {
   ArrowRight,
-  GraduationCap,
   Mail,
-  Sparkles,
   LoaderCircle,
 } from "lucide-react";
 
@@ -66,7 +64,7 @@ export default function WelcomePage() {
       setOpeningEnvelope(true);
       window.setTimeout(() => {
         window.location.href = "/invitation";
-      }, 2800);
+      }, 3900);
 
     } catch {
       setError("Không thể kết nối máy chủ. Vui lòng thử lại.");
@@ -82,64 +80,94 @@ export default function WelcomePage() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#eef7ff]/95 px-6 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#eef7ff]/95 px-6 backdrop-blur-md"
           role="status"
           aria-live="polite"
         >
-          <div className="text-center">
+          <div className="w-full max-w-md text-center">
             <motion.div
-              initial={{ y: 30, scale: 0.88 }}
-              animate={{ y: 0, scale: 1 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="relative mx-auto mb-8 h-40 w-56"
-              style={{ perspective: 900 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: "easeOut" }}
+              className="relative mx-auto mb-9 h-48 w-72 sm:h-52 sm:w-80"
+              style={{ perspective: 1000 }}
             >
+              <div className="absolute inset-x-5 bottom-2 h-32 rounded-sm bg-sky-300/25 blur-xl" />
+
+              {/* Envelope back: the paper starts inside this pocket. */}
+              <div className="absolute inset-x-0 bottom-3 z-0 h-28 rounded-b-md border border-sky-200 bg-sky-100 shadow-[0_16px_28px_rgba(48,115,160,0.16)]" />
+
+              {/* The letter is a sibling of the envelope faces so its upper part can emerge. */}
               <motion.div
-                initial={{ y: 22, opacity: 0.6 }}
-                animate={{ y: -48, opacity: 1 }}
-                transition={{ delay: 1.05, duration: 0.8, ease: "easeOut" }}
-                className="absolute left-7 right-7 top-4 z-10 flex h-28 items-center justify-center rounded-t-xl border border-sky-200 bg-white shadow-lg"
+                initial={{ y: 24, rotate: -1.5, scale: 0.98 }}
+                animate={{ y: [24, 24, -10, -60], rotate: [-1.5, -1.5, -0.5, 0], scale: [0.98, 0.98, 0.99, 1] }}
+                transition={{ duration: 3.9, times: [0, 0.45, 0.58, 1], ease: [0.22, 1, 0.36, 1] }}
+                className="absolute left-[22%] right-[22%] top-[calc(100%-8rem)] z-30 h-20 bg-white px-3 pt-3 shadow-[0_5px_14px_rgba(48,115,160,0.14)] sm:left-[24%] sm:right-[24%]"
               >
                 <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1.85, duration: 0.55, ease: "easeOut" }}
-                  className="text-center"
+                  initial={{ opacity: 0, y: 7 }}
+                  animate={{ opacity: [0, 0, 1, 1], y: [7, 7, 0, 0] }}
+                  transition={{ duration: 3.9, times: [0, 0.56, 0.7, 1] }}
+                  className="border-y border-sky-100 py-3 font-serif text-[11px] tracking-[0.2em] text-sky-700"
                 >
-                  <GraduationCap className="mx-auto mb-2 text-sky-500" size={30} />
-                  <span className="font-serif text-sm text-slate-700">Thư mời tốt nghiệp</span>
+                  LỜI MỜI
+                  <span className="mt-1 block text-[9px] tracking-[0.12em] text-sky-500">LỄ TỐT NGHIỆP</span>
                 </motion.div>
               </motion.div>
-              <div className="absolute inset-x-0 bottom-0 h-28 rounded-b-2xl border border-sky-200 bg-gradient-to-br from-sky-100 to-blue-200 shadow-xl" />
+
+              {/* Side wings sit over the letter and lead into the front pocket. */}
+              <div className="absolute inset-x-0 bottom-3 z-20 h-28 overflow-hidden rounded-b-md" aria-hidden="true">
+                <div className="absolute inset-0 bg-sky-50" />
+                <div className="absolute inset-0 bg-blue-200" style={{ clipPath: "polygon(0 0, 50% 56%, 0 100%)" }} />
+                <div className="absolute inset-0 bg-blue-200" style={{ clipPath: "polygon(100% 0, 50% 56%, 100% 100%)" }} />
+              </div>
+
+              {/* Front pocket masks the lower letter with a real envelope-shaped edge. */}
+              <div
+                className="absolute inset-x-0 bottom-3 z-40 h-28 rounded-b-md border border-sky-200 bg-sky-100 shadow-[0_10px_18px_-14px_rgba(48,115,160,0.45)]"
+                style={{ background: "linear-gradient(180deg, #e0f2fe 0%, #dbeafe 100%)" }}
+                aria-hidden="true"
+              />
+
+              {/* The flap folds away first; the letter follows from the pocket. */}
               <motion.div
                 initial={{ rotateX: 0 }}
-                animate={{ rotateX: 180 }}
-                transition={{ delay: 0.65, duration: 0.9, ease: "easeInOut" }}
-                className="absolute inset-x-0 top-12 z-20 h-28 origin-top rounded-b-2xl bg-gradient-to-b from-sky-300 to-sky-100"
-                style={{ clipPath: "polygon(0 0, 100% 0, 50% 72%)", backfaceVisibility: "hidden" }}
+                animate={{ rotateX: [0, 0, 180, 180] }}
+                transition={{ duration: 3.9, times: [0, 0.2, 0.47, 1], ease: [0.4, 0, 0.2, 1] }}
+                className="absolute inset-x-0 top-[calc(100%-7.75rem)] z-50 h-16 origin-top bg-sky-200"
+                style={{ clipPath: "polygon(0 0, 50% 100%, 100% 0)", backfaceVisibility: "hidden", transformStyle: "preserve-3d" }}
+                aria-hidden="true"
               />
+
               <motion.div
-                initial={{ scale: 0.7, opacity: 0 }}
-                animate={{ scale: [0.7, 1.15, 1], opacity: [0, 1, 0] }}
-                transition={{ delay: 1.75, duration: 0.75 }}
-                className="absolute -right-3 -top-2 text-sky-500"
+                initial={{ scale: 0.85, opacity: 0 }}
+                animate={{ scale: [0.85, 1, 1, 0.96], opacity: [0, 1, 1, 0] }}
+                transition={{ duration: 3.9, times: [0, 0.2, 0.46, 0.58] }}
+                className="absolute left-1/2 bottom-[2.7rem] z-[60] flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border border-sky-600/40 bg-sky-600 text-[10px] text-white shadow-sm"
+                aria-hidden="true"
               >
-                <Sparkles size={28} />
+                K
               </motion.div>
             </motion.div>
             <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.85, duration: 0.7 }}
-              className="font-serif text-2xl text-slate-800"
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: [0, 0, 1], y: [5, 5, 0] }}
+              transition={{ duration: 2.8, times: [0, 0.55, 1] }}
+              className="font-serif text-2xl text-slate-800 sm:text-[27px]"
             >
               Một lời mời dành riêng cho bạn
             </motion.p>
-            <p className="mt-2 text-sm text-slate-500">Đang mở thư...</p>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: [0, 0, 1] }}
+              transition={{ duration: 2.8, times: [0, 0.62, 1] }}
+              className="mt-3 text-xs tracking-[0.16em] text-slate-500"
+            >
+              ĐANG MỞ THƯ
+            </motion.p>
           </div>
         </motion.div>
       )}
-
       {/* Decorative background */}
       <div className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 rounded-full bg-sky-200/40 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-blue-200/40 blur-3xl" />
@@ -181,7 +209,7 @@ export default function WelcomePage() {
 
           <form onSubmit={handleSubmit} className="text-left">
 
-            <label className="block text-sm font-semibold text-slate-700 mb-3">
+            <label className="block font-sans text-sm font-semibold text-slate-700 mb-3">
               Địa chỉ email của bạn
             </label>
 
