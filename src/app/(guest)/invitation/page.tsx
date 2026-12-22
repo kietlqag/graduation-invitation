@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { CheckCircle2, Pencil, Send, Heart } from "lucide-react";
+import { CheckCircle2, Pencil, Send, Heart, GraduationCap } from "lucide-react";
 import { MapPin, Clock } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
@@ -12,9 +12,12 @@ export default function InvitationPage() {
   const [guestName, setGuestName] = useState("");
   const [accessToken, setAccessToken] = useState("");
   const [message, setMessage] = useState("");
+  const [savedAt, setSavedAt] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [bookOpen, setBookOpen] = useState(false);
+  const [openingBook, setOpeningBook] = useState(false);
   const [justSubmitted, setJustSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [loadingMessage, setLoadingMessage] = useState(true);
@@ -37,9 +40,10 @@ export default function InvitationPage() {
         return;
       }
 
+      setSavedAt(typeof result.savedAt === "string" ? result.savedAt : new Date().toISOString());
       setSent(true);
       setEditing(false);
-      setJustSubmitted(true);
+      setJustSubmitted(false);
     } catch {
       setError("Không thể kết nối máy chủ. Vui lòng thử lại.");
     } finally {
@@ -64,6 +68,7 @@ export default function InvitationPage() {
           .then((result) => {
             if (result.success && typeof result.message === "string" && result.message.trim()) {
               setMessage(result.message);
+              setSavedAt(typeof result.savedAt === "string" ? result.savedAt : null);
               setSent(true);
             }
           })
@@ -153,7 +158,7 @@ export default function InvitationPage() {
                 <div className="mx-auto my-6 flex items-center justify-center gap-3 text-sky-400">
                   <span className="h-px w-10 bg-sky-200" /><span className="h-px w-10 bg-sky-200" />
                 </div>
-                <p className="mb-1 font-serif text-lg font-medium tracking-wide text-sky-700">Thứ Sáu</p>
+                <p className="mb-1 font-serif text-lg font-medium tracking-wide text-sky-700">{new Intl.DateTimeFormat("vi-VN", { weekday: "long", timeZone: "UTC" }).format(new Date(`${siteConfig.graduation.date}T00:00:00Z`))}</p>
                 <p className="font-serif text-5xl text-slate-800">
                   {new Date(`${siteConfig.graduation.date}T00:00:00`).getDate()}
                   <span className="ml-2 text-xl text-sky-600">tháng {new Date(`${siteConfig.graduation.date}T00:00:00`).getMonth() + 1}</span>
@@ -186,15 +191,14 @@ export default function InvitationPage() {
 
 
       {/* Guest message */}
-      <section className="relative overflow-hidden px-5 pb-24 pt-6 sm:pt-10">
+      <section className="relative overflow-hidden px-5 pb-8 pt-6 sm:pb-10 sm:pt-10">
         <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[28rem] w-[min(90vw,60rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-200/30 blur-3xl" />
-        <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="relative z-10 mx-auto mb-7 flex max-w-3xl items-center justify-center gap-3 text-sky-700"><span className="h-px w-10 bg-sky-200" /><Heart size={15} strokeWidth={1.7} /><span className="text-xs font-semibold tracking-[0.18em] uppercase">Lời nhắn gửi yêu thương</span><Heart size={15} strokeWidth={1.7} /><span className="h-px w-10 bg-sky-200" /></motion.div>
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 mx-auto max-w-3xl rounded-[28px] border border-sky-100 bg-white p-7 shadow-[0_24px_70px_-38px_rgba(48,115,160,0.42)] sm:p-10 lg:p-12"
+          className="relative z-10 mx-auto w-full max-w-5xl bg-transparent p-0 shadow-none"
         >
           {loadingMessage ? (
             <p className="py-10 text-center text-sm text-slate-500">Đang tải lời nhắn...</p>
@@ -208,49 +212,68 @@ export default function InvitationPage() {
               <p className="mt-5 font-serif text-lg italic text-sky-600">Thân mến, {siteConfig.graduateName}</p>
             </div>
           ) : sent && !editing ? (
-            <div>
-              <div className="mb-4 flex items-center gap-3">
-                <span aria-hidden="true" className="h-px flex-1 bg-sky-100" />
-                <p className="text-xs font-semibold tracking-[0.14em] text-sky-700 uppercase">Lời nhắn của bạn</p>
-                <span aria-hidden="true" className="h-px flex-1 bg-sky-100" />
-              </div>
-              <div className="relative rounded-2xl border border-sky-100 bg-[#f8fbfe] px-5 py-5 pr-14 shadow-inner shadow-sky-100/40">
-                <span aria-hidden="true" className="absolute bottom-4 left-0 top-4 w-1 rounded-r-full bg-sky-300" />
-                <p className="whitespace-pre-wrap text-base leading-7 text-slate-700">{message}</p>
+            <div className="w-full">
+              <div className="relative mx-auto min-h-[760px] w-full max-w-5xl overflow-hidden rounded-[28px] border border-amber-100 bg-[#fffdf8] px-12 pt-5 pb-14 shadow-[0_24px_70px_-38px_rgba(120,90,40,0.35)] sm:px-20">
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_39px,#dbeafe_40px)]" />
+                <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-10 top-0 w-px bg-rose-200/70 sm:left-14" />
+                <div aria-hidden="true" className="pointer-events-none absolute right-16 top-8 text-5xl opacity-[0.10]">🌸</div>
+                <div aria-hidden="true" className="pointer-events-none absolute bottom-8 right-8 text-5xl opacity-[0.10]">🎓</div>
+                {savedAt && <p className="relative z-10 mb-2 text-sm font-medium tracking-wide text-slate-400">Viết lúc {new Intl.DateTimeFormat("vi-VN", { dateStyle: "long", timeStyle: "short" }).format(new Date(savedAt))}</p>}
+                <p className="relative z-10 mt-10 whitespace-pre-wrap font-[Allura,cursive] text-[32px] leading-10 text-slate-700 translate-y-2">{message}</p>
                 <button
                   type="button"
                   onClick={() => setEditing(true)}
                   aria-label="Chỉnh sửa lời nhắn"
                   title="Chỉnh sửa lời nhắn"
-                  className="absolute right-3 top-3 rounded-xl border border-sky-100 bg-white p-2.5 text-sky-600 shadow-sm transition hover:-translate-y-0.5 hover:border-sky-200 hover:bg-sky-50 hover:text-sky-800 focus-visible:outline-2 focus-visible:outline-sky-500"
+                  className="absolute right-4 top-4 z-20 rounded-xl border border-sky-100 bg-white/90 p-2.5 text-sky-600 shadow-sm transition hover:-translate-y-0.5 hover:border-sky-200 hover:bg-white hover:text-sky-800 focus-visible:outline-2 focus-visible:outline-sky-500"
                 >
                   <Pencil size={16} />
                 </button>
               </div>
             </div>
-          ) : (
-            <form onSubmit={handleMessageSubmit}>
-              <label htmlFor="guest-message" className="mb-3 block text-base font-normal text-slate-700">Cùng gửi lời nhắn nhủ đến mình nhé...</label>
-              <textarea
-                id="guest-message"
-                value={message}
-                onChange={(event) => setMessage(event.target.value)}
-                placeholder="Nhập lời nhắn của bạn..."
-                maxLength={2000}
-                rows={4}
-                className="w-full resize-none rounded-2xl border border-sky-100 bg-[#f8fbfe] px-5 py-4 text-base leading-7 text-slate-700 transition placeholder:text-slate-400 focus:border-sky-300 focus:bg-white focus:ring-4 focus:ring-sky-100/70"
-              />
-              <p className="mt-2 text-right text-xs tabular-nums text-slate-400">{message.length}/2000</p>
-              {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
-              <button
-                type="submit"
-                disabled={sending || !message.trim()}
-                className={`mt-5 flex w-full items-center justify-center gap-3 rounded-2xl px-5 py-4 font-semibold text-white transition duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 ${message.trim() ? "bg-sky-600 shadow-lg shadow-sky-200/70 hover:bg-sky-700 hover:shadow-xl" : "bg-slate-300"}`}
+          ) : !sent && !bookOpen ? (
+            <motion.div initial={{ opacity: 0, y: 12, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} className="relative flex min-h-[420px] flex-col items-center justify-center px-6 py-10 text-center" style={{ perspective: 2200 }}>
+              <motion.div initial={false} animate={{ opacity: openingBook ? 1 : 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[360px] w-[min(44vw,280px)] -translate-x-[145px] -translate-y-1/2 overflow-hidden rounded-r-xl border border-amber-200 bg-[#fffdf8] shadow-[0_20px_45px_-22px_rgba(40,50,70,0.45)] sm:h-[420px] sm:w-[280px] sm:-translate-x-[145px]" aria-hidden="true">
+                <div className="absolute inset-0 bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_31px,#dbeafe_32px)]" />
+                <div className="absolute inset-y-0 left-0 w-px bg-rose-200/70" />
+                <div className="absolute inset-y-0 left-0 w-1 bg-amber-200/70 shadow-[0_0_10px_rgba(120,90,40,0.15)]" />
+              </motion.div>
+              <motion.div
+                initial={false}
+                animate={openingBook ? { rotateY: [0, -28, -72, -118, -158, -180], scaleX: [1, 0.98, 0.9, 0.96, 1, 1] } : { rotateY: 0, scaleX: 1 }}
+                transition={openingBook ? { duration: 1.25, times: [0, 0.16, 0.38, 0.62, 0.84, 1], ease: [0.4, 0, 0.2, 1] } : { duration: 0.3 }}
+                style={{ transformOrigin: "left center", transformStyle: "preserve-3d" }}
+                className="relative z-10 h-[360px] w-64 sm:h-[420px] sm:w-72"
               >
-                {sending ? "Đang gửi..." : sent ? "Gửi lại lời nhắn" : "Gửi lời nhắn"}
-                <Send size={18} />
-              </button>
-            </form>
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-r-2xl border-y-4 border-r-4 border-blue-950/80 bg-gradient-to-br from-blue-800 via-blue-950 to-slate-950 shadow-[12px_16px_24px_-12px_rgba(15,35,70,0.65)]" style={{ backfaceVisibility: "hidden" }}>
+                  <div className="absolute inset-y-0 left-0 w-4 rounded-l-md bg-blue-950 shadow-inner" />
+                  <div className="absolute inset-3 rounded-r-xl border border-sky-300/50" />
+                  <GraduationCap aria-hidden="true" size={38} strokeWidth={1.5} className="relative z-10 text-sky-200/90" />
+                  <div className="relative z-10 px-8 font-serif text-3xl tracking-wide text-sky-100 drop-shadow">Lưu bút</div>
+                  <button type="button" onClick={() => { setOpeningBook(true); window.setTimeout(() => setBookOpen(true), 1300); }} disabled={openingBook} className="relative z-10 inline-flex items-center gap-1 rounded-full border border-sky-200/40 bg-sky-100/10 px-2.5 py-1 text-xs font-medium text-sky-50 shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-sky-100/20"><Pencil size={12} />Viết</button>
+                </div>
+                <div className="absolute inset-y-0 left-0 right-0 overflow-hidden rounded-r-xl border border-amber-200 bg-[#fffdf8] shadow-inner" style={{ transform: "rotateY(180deg) scaleY(1)", backfaceVisibility: "hidden" }}>
+                  <div aria-hidden="true" className="absolute inset-0 bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_31px,#dbeafe_32px)]" />
+                  <div className="absolute inset-y-0 left-8 w-px bg-rose-200/70" />
+                  <div className="absolute inset-y-0 right-0 w-3 bg-gradient-to-l from-amber-100/90 to-transparent" />
+                </div>
+              </motion.div>
+            </motion.div>
+          ) : (
+            <motion.div initial={{ opacity: 0, rotateY: -12, scale: 0.97 }} animate={{ opacity: 1, rotateY: 0, scale: 1 }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }} className="relative" style={{ perspective: 1200 }}>
+              <form onSubmit={handleMessageSubmit} className="relative mx-auto w-full max-w-4xl overflow-hidden rounded-[28px] border border-amber-100 bg-[#fffdf8] p-6 shadow-[0_24px_70px_-38px_rgba(120,90,40,0.35)] sm:p-8">
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_39px,#dbeafe_40px)]" />
+                <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-10 top-0 w-px bg-rose-200/70 sm:left-14" />
+                <div aria-hidden="true" className="pointer-events-none absolute right-8 top-5 text-4xl opacity-[0.10]">🌸</div>
+                <div aria-hidden="true" className="pointer-events-none absolute bottom-5 right-6 text-4xl opacity-[0.10]">🎓</div>
+                <textarea id="guest-message" value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Viết lời chúc của bạn..." maxLength={5000} rows={10} className="relative z-10 min-h-[380px] w-full resize-none bg-transparent pl-8 pr-5 pt-3 pb-2 guest-message-handwriting text-slate-700 outline-none placeholder:text-slate-400/70" />
+                <p className="relative z-10 mt-2 text-right text-xs tabular-nums text-slate-400">{message.length}/5000</p>
+                {error && <p className="relative z-10 mt-3 text-sm text-red-500">{error}</p>}
+                <button type="submit" disabled={sending || !message.trim()} className={`relative z-10 mt-5 flex w-full items-center justify-center gap-3 rounded-2xl px-5 py-4 font-semibold text-white transition duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 ${message.trim() ? "bg-sky-600 shadow-lg shadow-sky-200/70 hover:bg-sky-700" : "bg-slate-300"}`}>
+                  {sending ? "Đang lưu..." : "Lưu vào sổ"}<Send size={18} />
+                </button>
+              </form>
+            </motion.div>
           )}
         </motion.div>
       </section>

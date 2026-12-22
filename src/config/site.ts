@@ -7,8 +7,8 @@ export const siteConfig = {
 
   // Thay bằng thông tin lễ tốt nghiệp thực tế
   graduation: {
-    date: "2027-01-08",
-    time: "10:00 - 12:00",
+    date: "2027-01-09",
+    time: "11:00 - 13:00",
     location: "Trường ĐH Công nghệ Kỹ thuật TP.HCM",
     address: "01 Võ Văn Ngân, Phường Thủ Đức, TP. HCM",
   },

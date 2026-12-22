@@ -184,7 +184,7 @@ export default function WelcomePage() {
             initial={{ scale: 0.7, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="mx-auto mb-4 flex w-72 items-center justify-center"
+            className="mx-auto mb-1 flex w-60 items-center justify-center"
           >
             <Image src={logo} alt="Logo lễ tốt nghiệp Lê Quốc Kiệt" className="h-auto w-full" priority />
           </motion.div>
@@ -199,10 +199,10 @@ export default function WelcomePage() {
             LỄ TỐT NGHIỆP
           </h1>
 
-          <p className="text-slate-500 text-sm sm:text-base leading-7 max-w-sm mx-auto">
+          <p className="text-slate-500 text-sm sm:text-base leading-7 max-w-sm mx-auto mb-3">
             {siteConfig.title}
             {" "}
-            Một cột mốc đáng nhớ đang chờ được sẻ chia và sẽ thật trọn vẹn nếu có sự hiện diện của bạn. Hãy nhập email để mở lời mời và cùng mình lưu giữ khoảnh khắc đặc biệt này nhé!
+            Hãy nhập email để mở lời mời đặc biệt này nhé!
           </p>
 
           <div className="w-16 h-px bg-sky-300 mx-auto my-9" />

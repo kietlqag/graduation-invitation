@@ -7,7 +7,7 @@ import { verifyRSVPToken } from "@/app/lib/rsvp-token";
 
 const rsvpSchema = z.object({
   accessToken: z.string().min(1),
-  message: z.string().trim().max(2000).optional().default(""),
+  message: z.string().trim().max(5000).optional().default(""),
 });
 
 
@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
 
   const { data: rsvp, error } = await supabaseAdmin
     .from("rsvps")
-    .select("message")
+    .select("message, updated_at")
     .eq("guest_id", payload.guestId)
     .maybeSingle();
 
@@ -36,7 +36,7 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  return NextResponse.json({ success: true, message: rsvp?.message ?? null });
+  return NextResponse.json({ success: true, message: rsvp?.message ?? null, savedAt: rsvp?.updated_at ?? null });
 }
 export async function POST(request: NextRequest) {
   try {
@@ -85,28 +85,21 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Chỉ cập nhật lời nhắn, giữ nguyên trạng thái tham dự hiện có.
-    const { data: rsvp, error } = await supabaseAdmin
+    const savedAt = new Date().toISOString();
+    const { error } = await supabaseAdmin
       .from("rsvps")
-      .update({ message: message || null })
-      .eq("guest_id", payload.guestId)
-      .select("guest_id")
-      .maybeSingle();
+      .upsert({ guest_id: payload.guestId, message: message || null, updated_at: savedAt }, { onConflict: "guest_id" });
 
-    if (error || !rsvp) {
-      if (error) console.error("RSVP database error:", error);
-
+    if (error) {
+      console.error("RSVP message save error:", error);
       return NextResponse.json(
-        {
-          success: false,
-          message: "Không tìm thấy phản hồi tham dự để lưu lời nhắn.",
-        },
+        { success: false, message: "Không thể lưu lời nhắn. Vui lòng thử lại." },
         { status: 500 }
       );
     }
-
     return NextResponse.json({
       success: true,
+      savedAt,
       message: "Cảm ơn bạn đã phản hồi lời mời!",
     });
 
@@ -116,7 +109,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        message: "Đã xảy ra lỗi hệ thống.",
+        message: "Không thể lưu lời nhắn. Vui lòng thử lại.",
       },
       { status: 500 }
     );
