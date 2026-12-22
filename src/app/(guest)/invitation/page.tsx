@@ -233,7 +233,7 @@ export default function InvitationPage() {
             </div>
           ) : !sent && !bookOpen ? (
             <motion.div initial={{ opacity: 0, y: 12, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} className="relative flex min-h-[420px] flex-col items-center justify-center px-6 py-10 text-center" style={{ perspective: 2200 }}>
-              <motion.div initial={false} animate={{ opacity: openingBook ? 1 : 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[360px] w-[min(44vw,280px)] -translate-x-[145px] -translate-y-1/2 overflow-hidden rounded-r-xl border border-amber-200 bg-[#fffdf8] shadow-[0_20px_45px_-22px_rgba(40,50,70,0.45)] sm:h-[420px] sm:w-[280px] sm:-translate-x-[145px]" aria-hidden="true">
+              <motion.div initial={false} animate={{ opacity: openingBook ? 1 : 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[360px] w-64 -translate-x-32 -translate-y-1/2 overflow-hidden rounded-r-xl border border-amber-200 bg-[#fffdf8] shadow-[0_20px_45px_-22px_rgba(40,50,70,0.45)] sm:h-[420px] sm:w-72 sm:-translate-x-36" aria-hidden="true">
                 <div className="absolute inset-0 bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_31px,#dbeafe_32px)]" />
                 <div className="absolute inset-y-0 left-0 w-px bg-rose-200/70" />
                 <div className="absolute inset-y-0 left-0 w-1 bg-amber-200/70 shadow-[0_0_10px_rgba(120,90,40,0.15)]" />
@@ -266,7 +266,7 @@ export default function InvitationPage() {
                 <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-10 top-0 w-px bg-rose-200/70 sm:left-14" />
                 <div aria-hidden="true" className="pointer-events-none absolute right-8 top-5 text-4xl opacity-[0.10]">🌸</div>
                 <div aria-hidden="true" className="pointer-events-none absolute bottom-5 right-6 text-4xl opacity-[0.10]">🎓</div>
-                <textarea id="guest-message" value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Viết lời chúc của bạn..." maxLength={5000} rows={10} className="relative z-10 min-h-[380px] w-full resize-none bg-transparent pl-8 pr-5 pt-3 pb-2 guest-message-handwriting text-slate-700 outline-none placeholder:text-slate-400/70" />
+                <textarea id="guest-message" value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Viết lời chúc của bạn..." maxLength={5000} rows={10} className="relative z-10 min-h-[380px] w-full resize-none bg-transparent pl-8 pr-5 pt-6 pb-2 guest-message-handwriting text-slate-700 outline-none placeholder:text-slate-400/70" />
                 <p className="relative z-10 mt-2 text-right text-xs tabular-nums text-slate-400">{message.length}/5000</p>
                 {error && <p className="relative z-10 mt-3 text-sm text-red-500">{error}</p>}
                 <button type="submit" disabled={sending || !message.trim()} className={`relative z-10 mt-5 flex w-full items-center justify-center gap-3 rounded-2xl px-5 py-4 font-semibold text-white transition duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 ${message.trim() ? "bg-sky-600 shadow-lg shadow-sky-200/70 hover:bg-sky-700" : "bg-slate-300"}`}>
@@ -278,8 +278,8 @@ export default function InvitationPage() {
         </motion.div>
       </section>
       {/* Footer */}
-      <footer className="border-t border-sky-100 px-5 py-10 text-center">
-        <p className="mt-3 text-xs tracking-wide text-slate-400">
+      <footer className="mx-auto w-fit max-w-full rounded-t-2xl border border-b-0 border-sky-100 px-6 py-2 text-center">
+        <p className="text-xs tracking-wide text-slate-400">
           © {new Date(`${siteConfig.graduation.date}T00:00:00`).getFullYear()} {siteConfig.graduateName} · Made with my love.
         </p>
       </footer>
