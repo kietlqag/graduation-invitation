@@ -213,7 +213,7 @@ export default function InvitationPage() {
             </div>
           ) : sent && !editing ? (
             <div className="w-full">
-              <div className="relative mx-auto min-h-[760px] w-full max-w-5xl overflow-hidden rounded-[28px] border border-amber-100 bg-[#fffdf8] px-12 pt-5 pb-14 shadow-[0_24px_70px_-38px_rgba(120,90,40,0.35)] sm:px-20">
+              <div className="relative mx-auto min-h-[280px] w-full max-w-5xl overflow-hidden rounded-[28px] border border-amber-100 bg-[#fffdf8] px-12 pt-5 pb-14 shadow-[0_24px_70px_-38px_rgba(120,90,40,0.35)] sm:px-20">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_39px,#dbeafe_40px)]" />
                 <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-10 top-0 w-px bg-rose-200/70 sm:left-14" />
                 <div aria-hidden="true" className="pointer-events-none absolute right-16 top-8 text-5xl opacity-[0.10]">🌸</div>
