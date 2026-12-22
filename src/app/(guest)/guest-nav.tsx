@@ -12,7 +12,7 @@ export function GuestNav() {
   const [tourStep, setTourStep] = useState<number | null>(null);
 
   const tourSteps = [
-    { title: "Chào mừng bạn!", description: "Bạn có thể xem thiệp mời, chọn khung giờ tham gia gặp mặt và xem lại những khoảnh khắc đáng nhớ." },
+    { title: "Chào mừng bạn!", description: "Từ giờ, bạn có thể xem thiệp mời, chọn khung giờ tham gia gặp mặt và xem lại những khoảnh khắc đáng nhớ tại đây nhé." },
     { title: "Thư mời", description: "Xem thông tin buổi lễ và viết những lời nhắn nhủ trong lưu bút." },
     { title: "Party", description: "Xem các khung giờ gặp mặt được mời và xác nhận thời gian bạn có thể tham gia." },
     { title: "Khoảnh khắc", description: "Nơi để xem những hình ảnh được chia sẻ trong dịp đặc biệt này." },

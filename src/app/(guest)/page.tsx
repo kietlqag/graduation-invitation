@@ -89,20 +89,20 @@ export default function WelcomePage() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: "easeOut" }}
-              className="relative mx-auto mb-9 h-48 w-72 sm:h-52 sm:w-80"
+              className="relative mx-auto mb-9 h-48 w-56 sm:h-52 sm:w-64"
               style={{ perspective: 1000 }}
             >
               <div className="absolute inset-x-5 bottom-2 h-32 rounded-sm bg-sky-300/25 blur-xl" />
 
               {/* Envelope back: the paper starts inside this pocket. */}
-              <div className="absolute inset-x-0 bottom-3 z-0 h-28 rounded-b-md border border-sky-200 bg-sky-100 shadow-[0_16px_28px_rgba(48,115,160,0.16)]" />
+              <div className="absolute inset-x-0 bottom-3 z-0 h-28 rounded-b-2xl border border-sky-300 bg-sky-200 shadow-[0_16px_28px_rgba(48,115,160,0.16)]" />
 
               {/* The letter is a sibling of the envelope faces so its upper part can emerge. */}
               <motion.div
                 initial={{ y: 24, rotate: -1.5, scale: 0.98 }}
                 animate={{ y: [24, 24, -10, -60], rotate: [-1.5, -1.5, -0.5, 0], scale: [0.98, 0.98, 0.99, 1] }}
                 transition={{ duration: 3.9, times: [0, 0.45, 0.58, 1], ease: [0.22, 1, 0.36, 1] }}
-                className="absolute left-[22%] right-[22%] top-[calc(100%-8rem)] z-30 h-20 bg-white px-3 pt-3 shadow-[0_5px_14px_rgba(48,115,160,0.14)] sm:left-[24%] sm:right-[24%]"
+                className="absolute left-[22%] right-[22%] top-[calc(100%-8rem)] z-30 h-20 rounded-t-xl bg-white px-3 pt-3 shadow-[0_5px_14px_rgba(48,115,160,0.14)] sm:left-[24%] sm:right-[24%]"
               >
                 <motion.div
                   initial={{ opacity: 0, y: 7 }}
@@ -116,16 +116,16 @@ export default function WelcomePage() {
               </motion.div>
 
               {/* Side wings sit over the letter and lead into the front pocket. */}
-              <div className="absolute inset-x-0 bottom-3 z-20 h-28 overflow-hidden rounded-b-md" aria-hidden="true">
-                <div className="absolute inset-0 bg-sky-50" />
-                <div className="absolute inset-0 bg-blue-200" style={{ clipPath: "polygon(0 0, 50% 56%, 0 100%)" }} />
-                <div className="absolute inset-0 bg-blue-200" style={{ clipPath: "polygon(100% 0, 50% 56%, 100% 100%)" }} />
+              <div className="absolute inset-x-0 bottom-3 z-20 h-28 overflow-hidden rounded-b-2xl" aria-hidden="true">
+                <div className="absolute inset-0 bg-sky-100" />
+                <div className="absolute inset-0 bg-blue-300" style={{ clipPath: "polygon(0 0, 50% 56%, 0 100%)" }} />
+                <div className="absolute inset-0 bg-blue-300" style={{ clipPath: "polygon(100% 0, 50% 56%, 100% 100%)" }} />
               </div>
 
               {/* Front pocket masks the lower letter with a real envelope-shaped edge. */}
               <div
-                className="absolute inset-x-0 bottom-3 z-40 h-28 rounded-b-md border border-sky-200 bg-sky-100 shadow-[0_10px_18px_-14px_rgba(48,115,160,0.45)]"
-                style={{ background: "linear-gradient(180deg, #e0f2fe 0%, #dbeafe 100%)" }}
+                className="absolute inset-x-0 bottom-3 z-40 h-28 rounded-b-2xl border border-sky-300 bg-sky-200 shadow-[0_10px_18px_-14px_rgba(48,115,160,0.45)]"
+                style={{ background: "linear-gradient(180deg, #bae6fd 0%, #bfdbfe 100%)" }}
                 aria-hidden="true"
               />
 
@@ -134,7 +134,7 @@ export default function WelcomePage() {
                 initial={{ rotateX: 0 }}
                 animate={{ rotateX: [0, 0, 180, 180] }}
                 transition={{ duration: 3.9, times: [0, 0.2, 0.47, 1], ease: [0.4, 0, 0.2, 1] }}
-                className="absolute inset-x-0 top-[calc(100%-7.75rem)] z-50 h-16 origin-top bg-sky-200"
+                className="absolute inset-x-0 top-[calc(100%-7.75rem)] z-50 h-16 origin-top bg-sky-300"
                 style={{ clipPath: "polygon(0 0, 50% 100%, 100% 0)", backfaceVisibility: "hidden", transformStyle: "preserve-3d" }}
                 aria-hidden="true"
               />
