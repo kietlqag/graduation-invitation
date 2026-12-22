@@ -93,3 +93,12 @@ input:focus, textarea:focus {
   font-size: 32px;
   line-height: 2.5rem;
 }
+
+.intro-char {
+  opacity: 0;
+  animation: intro-char-appear 140ms ease-out forwards;
+}
+
+@keyframes intro-char-appear {
+  to { opacity: 1; }
+}

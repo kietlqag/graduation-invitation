@@ -127,13 +127,10 @@ export default function InvitationPage() {
               transition={{ delay: 0.55, duration: 0.7 }}
               className="mx-auto my-7 h-px bg-sky-300 lg:mx-0"
             />
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.75 }}
-              className="mx-auto max-w-xl text-base leading-8 text-slate-600 sm:text-lg lg:mx-0"
-            >
-              Một hành trình học tập với biết bao kỷ niệm, thử thách và nỗ lực đã khép lại và giờ đây, khoảnh khắc đánh dấu cột mốc đáng nhớ ấy cũng đã đến. Quốc Kiệt rất vui khi được chia sẻ niềm vui này và trân trọng mời bạn đến tham dự Lễ tốt nghiệp, cùng chứng kiến khoảnh khắc đáng nhớ này với Quốc Kiệt nhé!
+            <motion.p aria-label={"Một hành trình học tập với biết bao kỷ niệm, thử thách và nỗ lực đã khép lại và giờ đây, khoảnh khắc đánh dấu cột mốc đáng nhớ ấy cũng đã đến. Quốc Kiệt rất vui khi được chia sẻ niềm vui này và trân trọng mời bạn đến tham dự Lễ tốt nghiệp, cùng chứng kiến khoảnh khắc đáng nhớ này với Quốc Kiệt nhé!"} className="mx-auto max-w-xl text-base leading-8 text-slate-600 sm:text-lg lg:mx-0">
+              {Array.from("Một hành trình học tập với biết bao kỷ niệm, thử thách và nỗ lực đã khép lại và giờ đây, khoảnh khắc đánh dấu cột mốc đáng nhớ ấy cũng đã đến. Quốc Kiệt rất vui khi được chia sẻ niềm vui này và trân trọng mời bạn đến tham dự Lễ tốt nghiệp, cùng chứng kiến khoảnh khắc đáng nhớ này với Quốc Kiệt nhé!").map((character, index) => (
+                <span key={index} aria-hidden="true" className="intro-char" style={{ animationDelay: `${1250 + index * 12}ms` }}>{character}</span>
+              ))}
             </motion.p>
           </motion.div>
 
