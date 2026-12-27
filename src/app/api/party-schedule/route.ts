@@ -8,10 +8,20 @@ export async function GET(request: NextRequest) {
   const payload = verifyRSVPToken(accessToken);
   if (!payload) return NextResponse.json({ success: false, message: "Phiên làm việc không hợp lệ hoặc đã hết hạn." }, { status: 401 });
 
-  const { data, error } = await supabaseAdmin
+  let { data, error } = await supabaseAdmin
     .from("party_schedule_slot_guests")
-    .select("slot:party_schedule_slots(id, title, date, start_time, end_time, location, details)")
+    .select("slot:party_schedule_slots(id, title, date, start_time, end_time, location, map_url, details)")
     .eq("guest_id", payload.guestId);
+  if (error?.code === "42703" && error.message.includes("map_url")) {
+    const fallback = await supabaseAdmin
+      .from("party_schedule_slot_guests")
+      .select("slot:party_schedule_slots(id, title, date, start_time, end_time, location, details)")
+      .eq("guest_id", payload.guestId);
+    data = fallback.data?.map(({ slot }) => ({
+      slot: Array.isArray(slot) ? slot.map((item) => ({ ...item, map_url: "" })) : slot ? { ...slot, map_url: "" } : slot,
+    })) ?? null;
+    error = fallback.error;
+  }
   if (error) {
     console.error("Guest party schedule lookup error:", error);
     return NextResponse.json({ success: false, message: "Không thể tải lịch tiệc." }, { status: 500 });

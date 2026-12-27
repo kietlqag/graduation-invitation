@@ -9,16 +9,22 @@ const slotSchema = z.object({
   start_time: z.string().regex(/^\d{2}:\d{2}$/),
   end_time: z.string().regex(/^\d{2}:\d{2}$/),
   location: z.string().trim().min(1).max(300),
+  map_url: z.string().trim().max(2000).refine((value) => !value || /^https?:\/\//i.test(value), "Link bản đồ phải bắt đầu bằng http:// hoặc https://.").or(z.literal("")).default(""),
   details: z.string().trim().max(2000).default(""),
   guest_ids: z.array(z.string().uuid()).max(1000),
 }).refine((value) => value.end_time > value.start_time, { message: "Giờ kết thúc phải sau giờ bắt đầu.", path: ["end_time"] });
 
 export async function GET(request: NextRequest) {
   if (!hasAdminSession(request)) return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
-  const [{ data, error }, { data: noPartyRows, error: noPartyError }] = await Promise.all([
-    supabaseAdmin.from("party_schedule_slots").select("id, title, date, start_time, end_time, location, details, party_schedule_slot_guests(guest_id, guest:guests(id, full_name, email), party_schedule_responses(attending))").order("date").order("start_time"),
+  let [{ data, error }, { data: noPartyRows, error: noPartyError }] = await Promise.all([
+    supabaseAdmin.from("party_schedule_slots").select("id, title, date, start_time, end_time, location, map_url, details, party_schedule_slot_guests(guest_id, guest:guests(id, full_name, email), party_schedule_responses(attending))").order("date").order("start_time"),
     supabaseAdmin.from("party_schedule_guest_responses").select("guest:guests(id, full_name, email)").eq("not_attending_any", true),
   ]);
+  if (error?.code === "42703" && error.message.includes("map_url")) {
+    const fallback = await supabaseAdmin.from("party_schedule_slots").select("id, title, date, start_time, end_time, location, details, party_schedule_slot_guests(guest_id, guest:guests(id, full_name, email), party_schedule_responses(attending))").order("date").order("start_time");
+    data = fallback.data?.map((slot) => ({ ...slot, map_url: "" })) ?? null;
+    error = fallback.error;
+  }
   if (error || noPartyError) {
     console.error("Admin party schedule list error:", error || noPartyError);
     return NextResponse.json({ message: "Không thể tải lịch tiệc. Hãy chạy migration SQL party_schedule.sql trong thư mục supabase." }, { status: 500 });
@@ -43,7 +49,8 @@ export async function POST(request: NextRequest) {
   const parsed = slotSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ message: parsed.error.issues[0]?.message || "Thông tin khung giờ không hợp lệ." }, { status: 400 });
 
-  const { guest_ids, ...slot } = parsed.data;
+  const { guest_ids, map_url, ...slotFields } = parsed.data;
+  const slot = { ...slotFields, ...(map_url ? { map_url } : {}) };
   const { data, error } = await supabaseAdmin.from("party_schedule_slots").insert(slot).select("id").single();
   if (error || !data) {
     console.error("Admin party schedule insert error:", error);
@@ -67,7 +74,8 @@ export async function PATCH(request: NextRequest) {
   const parsed = slotSchema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ message: parsed.error.issues[0]?.message || "Thông tin khung giờ không hợp lệ." }, { status: 400 });
 
-  const { guest_ids, ...slot } = parsed.data;
+  const { guest_ids, map_url, ...slotFields } = parsed.data;
+  const slot = { ...slotFields, ...(map_url ? { map_url } : {}) };
   const { data, error } = await supabaseAdmin.from("party_schedule_slots").update(slot).eq("id", body.id).select("id").maybeSingle();
   if (error || !data) {
     console.error("Admin party schedule update error:", error);

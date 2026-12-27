@@ -275,7 +275,7 @@ export default function InvitationPage() {
         </motion.div>
       </section>
       {/* Footer */}
-      <footer className="mx-auto w-fit max-w-full rounded-t-2xl border border-b-0 border-sky-100 px-6 py-2 text-center">
+      <footer className="w-full max-w-full border border-b-0 border-sky-100 px-6 py-2 text-center">
         <p className="text-xs tracking-wide text-slate-400">
           © {new Date(`${siteConfig.graduation.date}T00:00:00`).getFullYear()} {siteConfig.graduateName} · Made with my love.
         </p>
