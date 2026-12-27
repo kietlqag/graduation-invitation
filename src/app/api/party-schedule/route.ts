@@ -17,9 +17,7 @@ export async function GET(request: NextRequest) {
       .from("party_schedule_slot_guests")
       .select("slot:party_schedule_slots(id, title, date, start_time, end_time, location, details)")
       .eq("guest_id", payload.guestId);
-    data = fallback.data?.map(({ slot }) => ({
-      slot: Array.isArray(slot) ? slot.map((item) => ({ ...item, map_url: "" })) : slot ? { ...slot, map_url: "" } : slot,
-    })) ?? null;
+    data = fallback.data as typeof data;
     error = fallback.error;
   }
   if (error) {
